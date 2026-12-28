@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vivace Joias — Manual de aplicação digital</title>
+<style>
+@font-face{font-family:Cormorant;src:url(../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Cormorant;src:url(../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2);font-weight:300 700;font-style:italic}
+@font-face{font-family:Inter;src:url(../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2);font-weight:100 900}
+@page{size:A4;margin:0}
+:root{--ink:#070302;--ivory:#f8f5ee;--gold:#b79b5a;--accent:#765c27;--champagne:#e9d9a8;--line:#d8d3cd;--muted:#5e544b}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d3cd;color:var(--ink);font:10.5pt/1.6 Inter,Arial,sans-serif}
+.sheet{position:relative;display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;background:var(--ivory);padding:17mm 19mm 17mm;margin:auto;break-after:page}
+.sheet:last-child{break-after:auto}
+.dark{background:var(--ink);color:var(--ivory)}
+.kicker,.running,.folio,.chip,.sample-button{font:650 8pt/1.5 Montserrat,Arial,sans-serif;letter-spacing:.20em;text-transform:uppercase}
+.kicker{color:var(--accent);display:flex;align-items:center;gap:3.5mm;margin:0 0 4mm}
+.kicker::before{content:"";width:8mm;border-top:1px solid var(--gold)}
+.dark .kicker,.dark em{color:var(--champagne)}
+.running,.folio{font-size:7pt;display:flex;justify-content:space-between;color:var(--muted);gap:4mm}
+.running{border-bottom:1px solid var(--line);padding-bottom:4.5mm;margin-bottom:14mm}
+.folio{margin-top:auto;border-top:1px solid var(--line);padding-top:4.5mm}
+.dark .running,.dark .folio{border-color:#ffffff30;color:#e5c5b0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.lead,.quote,.type-display{font-family:Cormorant,Georgia,serif;font-weight:400}
+h1,h2{letter-spacing:-.045em;line-height:.88}
+h1{font-size:68pt}
+h2{font-size:56pt}
+h3{font-size:24pt;letter-spacing:-.027em;line-height:1.06}
+em{color:var(--accent)}
+p{max-width:137mm}
+.lead{font-size:23pt;line-height:1.14;margin-top:6mm}
+.content-lead{color:var(--muted);margin-top:6mm;max-width:140mm}
+.dark .content-lead{color:#e5c5b0}
+.cover{padding-top:14mm}
+.cover-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:62% center;opacity:.76}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(0deg,#070302 3%,#070302e8 27%,#07030266 60%,#07030215 78%,#070302a3)}
+.cover > :not(.cover-photo,.cover-shade){position:relative;z-index:1}
+.cover .logo{width:46mm;margin-top:6mm}
+.cover-text{margin-top:auto;margin-bottom:17mm}
+.cover-text h1{max-width:160mm}
+.cover-text p:last-child{font:italic 26pt/1.1 Cormorant,Georgia,serif;color:var(--champagne);margin-top:5mm}
+.cover .folio{margin-top:0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.rule{border-top:1px solid var(--line);padding-top:4mm}
+.rule p{margin-top:2mm;color:var(--muted)}
+.dark .rule{border-color:#ffffff30}
+.dark .rule p{color:#e5c5b0}
+.principles{margin-top:12mm;row-gap:8mm}
+.voice-sample{background:#efe7d9;border-left:1px solid var(--gold);margin-top:11mm;padding:6mm 7mm}
+.voice-sample .quote{font-size:26pt;line-height:1.07}
+.voice-sample .chip{margin-bottom:2mm;color:var(--accent)}
+.logo-demo{display:grid;place-items:center;background:var(--ink);margin-top:8mm;height:71mm}
+.logo-demo img{display:block;width:77mm}
+.caption{color:var(--muted);font-size:8.2pt;margin-top:2mm}
+.brand-rules{margin-top:9mm}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:10mm 0 8mm}
+.swatch{border:1px solid #07030222;min-height:29mm;padding:3.5mm;display:flex;flex-direction:column;justify-content:flex-end}
+.swatch strong{font-size:9pt;font-weight:650}
+.swatch code{font-size:8.5pt}
+.type-samples{display:grid;gap:4mm}
+.type-samples > div{display:grid;grid-template-columns:1.1fr .85fr;gap:3mm;align-items:baseline;border-top:1px solid var(--line);padding-top:3mm}
+.type-display{font-size:23pt;line-height:.95}
+.type-samples small{color:var(--muted);font-size:8.5pt}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:9mm}
+.photo-grid img{height:60mm;width:100%;object-fit:cover}
+.photo-grid p{font-size:8pt;color:#e5c5b0;margin-top:2mm}
+.fasting{margin-top:9mm}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm}
+.example{background:#efe7d9;padding:5mm;color:var(--ink)}
+.example h3{margin:2mm 0 3mm}
+.example .chip{color:var(--accent);font-size:7pt}
+.sample-button{background:var(--ink);color:var(--ivory);display:inline-block;padding:2.6mm 3.8mm;font-size:6.7pt;letter-spacing:.12em}
+.checks{display:grid;gap:4.5mm;margin-top:9mm}
+.checks p{font-size:9.3pt;color:var(--muted);margin-top:1mm}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="sheet dark cover">
+  <img class="cover-photo" src="../public/images/story.webp" alt="">
+  <div class="cover-shade"></div>
+  <div class="running"><span>Identidade visual e verbal</span><span>Itabaiana · Sergipe</span></div>
+  <img class="logo" src="../public/images/logo.png" alt="Vivace Joias">
+  <div class="cover-text">
+    <p class="kicker">Aplicação digital</p>
+    <h1>Manual<br>de <em>marca.</em></h1>
+    <p>Brilho que tem origem.</p>
+  </div>
+  <div class="folio"><span>Vivace Joias</span><span>Guia de uso interno</span></div>
+</section>
+<section class="sheet">
+  <div class="running"><span>Vivace Joias</span><span>Essência e linguagem</span></div>
+  <p class="kicker">Posicionamento</p>
+  <h2>A joia que guarda<br><em>um momento.</em></h2>
+  <p class="lead">A Vivace celebra as histórias de quem escolhe uma joia para si ou para alguém especial.</p>
+  <div class="columns principles">
+    <div class="rule"><h3>Próxima</h3><p>Use “você”, frases claras e perguntas que ajudem a entender a ocasião. Dê espaço para a pessoa escolher com calma.</p></div>
+    <div class="rule"><h3>Precisa</h3><p>Informe somente materiais, medidas, preços e condições confirmados pela marca. Indique o canal de atendimento para dúvidas.</p></div>
+    <div class="rule"><h3>Sensorial</h3><p>Descreva um detalhe visível da peça, como o volume do aro, o movimento do brinco ou a luz ao tocar o metal.</p></div>
+    <div class="rule"><h3>Contida</h3><p>Prefira uma imagem forte e uma frase curta. Deixe a tipografia e o espaço em branco conduzirem a leitura.</p></div>
+  </div>
+  <div class="voice-sample"><p class="chip">Exemplo de atendimento</p><p class="quote">“Você está escolhendo uma joia para marcar alguma ocasião?”</p></div>
+  <div class="folio"><span>Manual de aplicação digital</span><span>02</span></div>
+</section>
+<section class="sheet">
+  <div class="running"><span>Vivace Joias</span><span>Assinatura visual</span></div>
+  <p class="kicker">Logotipo</p>
+  <h2>A assinatura <em>em uso.</em></h2>
+  <p class="content-lead">A assinatura principal combina o desenho dourado de VIVACE com o descritor claro JÓIAS. Use o arquivo fornecido pela marca, na proporção original, sobre um fundo escuro de baixa textura.</p>
+  <div class="logo-demo"><img src="../public/images/logo.png" alt="Assinatura oficial Vivace Joias sobre fundo preto"></div>
+  <p class="caption">Aplicação primária sobre Preto Vivace. O PNG tem transparência e recorte das margens externas.</p>
+  <div class="columns brand-rules">
+    <div class="rule"><h3>Respiro e escala</h3><p>Em peças editoriais, reserve a altura do V em torno da assinatura. Use 80 px de altura como referência em tela. O cabeçalho mobile reduz essa aplicação para acomodar o menu e preservar a leitura.</p></div>
+    <div class="rule"><h3>Fundos e versões</h3><p>Em áreas claras, reserve uma base preta para a assinatura. Use uma versão clara ou compacta quando aprovada pela Vivace. O favicon extrai o V da própria marca.</p></div>
+  </div>
+  <div class="folio"><span>Manual de aplicação digital</span><span>03</span></div>
+</section>
+<section class="sheet">
+  <div class="running"><span>Vivace Joias</span><span>Design system</span></div>
+  <p class="kicker">Cor e tipografia</p>
+  <h2>Do contraste<br><em>ao detalhe.</em></h2>
+  <p class="content-lead">A paleta do briefing dá base ao site. Preto e marfim estruturam a leitura, enquanto champagne, dourado, rosé e cinza dão ritmo aos contrastes.</p>
+  <div class="swatches">
+    <div class="swatch" style="background:#070302;color:#f8f5ee"><strong>Preto</strong><code>#070302</code></div>
+    <div class="swatch" style="background:#e9d9a8"><strong>Champagne</strong><code>#E9D9A8</code></div>
+    <div class="swatch" style="background:#e5c5b0"><strong>Rosé</strong><code>#E5C5B0</code></div>
+    <div class="swatch" style="background:#d8d3cd"><strong>Cinza</strong><code>#D8D3CD</code></div>
+    <div class="swatch" style="background:#f8f5ee"><strong>Marfim</strong><code>#F8F5EE</code></div>
+    <div class="swatch" style="background:#b79b5a"><strong>Dourado apagado</strong><code>#B79B5A</code></div>
+  </div>
+  <div class="type-samples">
+    <div><span class="type-display">Cormorant <em>Garamond</em></span><small>Títulos, manifesto e itálico editorial. Peso 400.</small></div>
+    <div><span class="chip">Montserrat</span><small>Botões, menu e rótulos. Pesos 550–650.</small></div>
+    <div><span style="font-size:15pt">Inter</span><small>Leitura, fichas técnicas e formulários. Pesos 400–650.</small></div>
+  </div>
+  <p class="caption">Use #765C27 para texto dourado sobre marfim. Reserve #B79B5A para linhas e detalhes gráficos.</p>
+  <div class="folio"><span>Manual de aplicação digital</span><span>04</span></div>
+</section>
+<section class="sheet dark">
+  <div class="running"><span>Vivace Joias</span><span>Direção de imagem</span></div>
+  <p class="kicker">Fotografia editorial</p>
+  <h2>Luz quente.<br><em>Brilho contido.</em></h2>
+  <p class="content-lead">Luz lateral suave, tons de pele naturais e sombras quentes valorizam a forma da joia. Use fundos minerais, linho ou seda fosca e preserve a textura do metal.</p>
+  <div class="photo-grid">
+    <div><img src="../public/images/colecao-essencia.webp" alt="Anel em cena de natureza-morta"><p>Natureza-morta</p></div>
+    <div><img src="../public/images/brincos-gota-detalhe.webp" alt="Detalhe de brincos com forma de gota"><p>Detalhe de acabamento</p></div>
+    <div><img src="../public/images/colecao-luz.webp" alt="Pingente em uso"><p>Peça junto à pele</p></div>
+  </div>
+  <p class="caption" style="color:#e5c5b0">Imagens geradas para orientar a direção fotográfica. Substitua por fotografias oficiais para apresentar peças comercializadas.</p>
+  <div class="columns fasting">
+    <div class="rule"><h3>Na primeira dobra</h3><p>Reserve área escura de baixo detalhe para o texto. Prepare um enquadramento vertical que preserve a joia em telas pequenas.</p></div>
+    <div class="rule"><h3>Na ficha da peça</h3><p>Inclua uma vista geral e um detalhe real, mantendo a cor do metal e a proporção da peça. Descreva cada vista no texto alternativo.</p></div>
+  </div>
+  <div class="folio"><span>Manual de aplicação digital</span><span>05</span></div>
+</section>
+<section class="sheet">
+  <div class="running"><span>Vivace Joias</span><span>Aplicações e revisão</span></div>
+  <p class="kicker">Experiência digital</p>
+  <h2>Do primeiro olhar<br><em>à conversa.</em></h2>
+  <div class="examples">
+    <div class="example"><p class="chip">Catálogo</p><h3>Joias que<br>contam histórias.</h3><span class="sample-button">Explorar joias</span></div>
+    <div class="example"><p class="chip">Relacionamento</p><h3>Uma joia para<br>a sua história.</h3><span class="sample-button">Fale com a Vivace</span></div>
+  </div>
+  <div class="checks">
+    <div class="rule"><h3>Hierarquia e navegação</h3><p>A composição alterna fotografia ampla e áreas calmas de leitura. Em telas estreitas, as coleções ganham uma coluna e os controles continuam ao alcance do toque.</p></div>
+    <div class="rule"><h3>Movimento e acessibilidade</h3><p>Anime entrada, foco e mudança de imagem com transições discretas. Preserve contraste, foco visível, legendas descritivas e a preferência por movimento reduzido.</p></div>
+    <div class="rule"><h3>Conteúdo para publicação</h3><p>Conferir fotos, categorias, medidas, materiais, disponibilidade e canais oficiais. Validar a política de privacidade conforme a hospedagem e os serviços ativados.</p></div>
+  </div>
+  <p class="caption" style="margin-top:8mm">Base de referência interna: manual de marca Vivace fornecido pela empresa, assinatura oficial em PNG e paleta definida no briefing do site.</p>
+  <div class="folio"><span>Manual de aplicação digital</span><span>06</span></div>
+</section>
+</body>
+</html>
