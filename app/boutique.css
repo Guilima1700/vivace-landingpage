@@ -27,25 +27,6 @@
 .hero-place:hover { text-decoration: underline; text-underline-offset: 5px; }
 @keyframes boutique-type { from { transform: translateY(111%); } to { transform: translateY(0); } }
 @keyframes boutique-approach { from { transform: scale(1.055); } to { transform: scale(1); } }
-@keyframes boutique-depth { to { transform: translateY(14%) scale(1.03); } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .boutique-reveal { animation: boutique-reveal linear both; animation-timeline: view(); animation-range: entry 1% cover 27%; }
-    .collection-grid .boutique-reveal:nth-child(2) { animation-range: entry 5% cover 33%; }
-    .collection-grid .boutique-reveal:nth-child(3) { animation-range: entry 9% cover 39%; }
-    @keyframes boutique-reveal { from { transform: translateY(14px); } to { transform: translateY(0); } }
-  }
-}
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 851px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .boutique-hero .hero-picture img {
-      animation: boutique-depth linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 800px;
-    }
-  }
-}
-
 .boutique-showcase { text-align: center; padding-block: clamp(54px, 5vw, 84px); }
 .boutique-showcase h2 { margin-bottom: clamp(30px, 3.4vw, 56px); }
 .boutique-showcase h2::before {
@@ -87,13 +68,6 @@
 .boutique-story .manifesto-copy { padding: 0; width: min(100%, 510px); }
 .boutique-story .manifesto-copy > p:not(.eyebrow) { margin-top: 16px; margin-bottom: 17px; }
 .boutique-story .action { margin-top: 6px; }
-@supports (animation-timeline: view()) {
-  @media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
-    .boutique-story .manifesto-photo { animation: editorial-mask linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
-    @keyframes editorial-mask { from { clip-path: inset(11% 0 13% 0); } to { clip-path: inset(0); } }
-  }
-}
-
 .quiz-section { background: #ebe2d4; padding-block: clamp(35px, 5.2vw, 78px); }
 .quiz-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 540px; }
 .quiz-art {

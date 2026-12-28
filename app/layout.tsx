@@ -5,6 +5,7 @@ import "@fontsource-variable/montserrat";
 import "@fontsource-variable/inter";
 import "@/app/globals.css";
 import "@/app/boutique.css";
+import "@/app/scroll.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { StructuredData } from "@/components/ui";
