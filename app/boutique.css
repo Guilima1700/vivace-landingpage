@@ -46,7 +46,7 @@
 .showcase-caption span { display: block; margin-top: 9px; font: 550 10px/1.5 var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--gold-text); }
 .boutique-showcase .editorial-note { margin-top: 32px; }
 /* O primeiro pixel do registro de Enfermagem é uma borda do story. */
-.ring-crop img, #anel-enfermagem figure:first-child img { scale: 1.02; }
+.ring-crop img, #anel-enfermagem figure:first-child img { --resting-scale: 1.02; scale: var(--resting-scale); }
 #anel-enfermagem figure:first-child div { overflow: hidden; }
 #anel-enfermagem figure:first-child img { object-fit: cover; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

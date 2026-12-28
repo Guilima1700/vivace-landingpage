@@ -8,6 +8,7 @@ import "@/app/boutique.css";
 import "@/app/scroll.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { StructuredData } from "@/components/ui";
 import { brand, siteUrl, instagramUrl, mapsDirectionsUrl } from "@/lib/brand";
 import { siteDescription } from "@/lib/seo";
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="pt-BR">
     <body>
+      <SmoothScroll />
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Header />
       <main id="conteudo" tabIndex={-1}>{children}</main>

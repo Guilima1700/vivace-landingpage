@@ -1,111 +1,78 @@
-/* A rolagem da página controla a abertura e o fio dourado da navegação. */
-@keyframes reading-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes hero-depth {
-  to { transform: translateY(18%) scale(1.06); }
-}
-@keyframes hero-departure {
-  to { translate: 0 -5svh; opacity: .35; }
-}
-@keyframes rise {
-  from { translate: 0 var(--rise-distance, 34px); opacity: .32; }
-  to { translate: 0 0; opacity: 1; }
-}
-@keyframes open-frame {
-  from { clip-path: inset(12% 5% 9%); }
-  to { clip-path: inset(0); }
-}
-@keyframes photo-depth {
-  from { transform: translateY(-4%) scale(1.09); }
-  to { transform: translateY(4%) scale(1.09); }
-}
-@keyframes draw-line {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
+.story-frame { height: 100%; }
+.boutique-story .manifesto-photo { display: grid; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: cover 20%) {
-    .site-header::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 -1px;
-      height: 2px;
-      background: var(--gold);
-      pointer-events: none;
-      transform-origin: left;
-      animation: reading-progress linear both;
-      animation-timeline: scroll(root);
-    }
+  /* A distância da animação usa a altura estável, mesmo com a barra do navegador móvel. */
+  .story-sequence { background: var(--ink); }
+  .story-sequence::after { content: ""; display: block; height: 100svh; }
+  .boutique-story {
+    position: sticky;
+    top: var(--header);
+    min-height: calc(100svh - var(--header));
+    grid-template-columns: 1.15fr 1fr;
+    padding-block: clamp(30px, 7svh, 94px);
+    overflow: clip;
+  }
+  .boutique-story .manifesto-photo {
+    aspect-ratio: auto;
+    align-self: stretch;
+    min-height: 0;
+  }
+  .story-sequence[data-animate] .story-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .story-sequence[data-animate] img {
+    min-height: 185%;
+    margin-block: auto;
+  }
 
-    /* O traço termina no losango que abre a vitrine. */
-    .boutique-showcase { position: relative; }
-    .boutique-showcase::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 1px;
-      height: clamp(54px, 5vw, 84px);
-      background: var(--gold);
-      transform-origin: top;
-      animation: draw-line linear both;
+  @media (max-width: 850px), (orientation: portrait) {
+    .boutique-story {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(32svh, 1fr) auto;
+      gap: clamp(20px, 3svh, 34px);
+      padding-block: clamp(20px, 3svh, 36px) clamp(28px, 4svh, 48px);
+    }
+    .story-sequence[data-animate] img { min-height: 100%; }
+    .boutique-story .manifesto-copy { justify-self: center; width: min(100%, 580px); }
+    .boutique-story .manifesto-copy > p:not(.eyebrow) { max-width: 100%; }
+    .boutique-story .manifesto-copy h2 { font-size: clamp(38px, 10.8vw, 60px); }
+  }
+
+  @media (scripting: none) {
+    .story-sequence::after { display: none; }
+    .boutique-story { position: relative; top: auto; }
+  }
+
+  /* Os outros movimentos ficam dentro dos limites das fotografias. */
+  @supports (animation-timeline: view()) and (animation-range: cover 50%) {
+    .boutique-hero { view-timeline: --cover; }
+    .boutique-hero .hero-picture img {
+      animation: cover-depth linear both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 100%;
+    }
+    :is(.quiz-art, .gift-feature, .split-intro__image, .showcase-photo, .project-card__photo) > img {
+      animation: settle-photo ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 16%;
+      animation-range: entry 0% cover 56%;
     }
-
-    :is(.showcase-card, .boutique-reveal, .section-bar, .project-card,
-        .quiz-panel, .gift-intro, .visit-copy, .footer-grid > *,
-        .project-detail__copy, .about-manifesto > .shell, .inner-page .appointment-inner,
-        .collection-card, .product-card, .related > h2, .contact-channels,
-        .contact-form > label, .legal-prose h2, .specifications > div, .section-end) {
-      animation: rise ease-out both;
+    .project-detail__images figure > div { overflow: clip; }
+    .project-detail__images img {
+      animation: settle-photo ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover var(--arrival, 20%);
-    }
-
-    :is(.showcase-photo, .manifesto-photo, .project-card__photo,
-        .project-detail__images figure > div, .quiz-art, .split-intro__image,
-        .product-card__image) {
-      animation: open-frame ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% cover var(--frame-end, 26%);
-    }
-
-    /* Exibe por inteiro o bloco que recebeu foco pelo teclado. */
-    :is(.showcase-card, .boutique-reveal, .section-bar, .project-card,
-        .quiz-panel, .gift-intro, .visit-copy, .footer-grid > *,
-        .about-manifesto > .shell, .inner-page .appointment-inner, .collection-card,
-        .product-card, .contact-channels, .contact-form > label, .section-end):focus-within {
-      animation-name: none;
-    }
-
-    @media (min-width: 851px) and (pointer: fine) {
-      .boutique-hero .hero-picture img {
-        animation: hero-depth linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 100svh;
-      }
-      .boutique-hero .hero-copy:not(:focus-within) {
-        animation: hero-departure linear both;
-        animation-timeline: scroll(root);
-        animation-range: 8svh 70svh;
-      }
-      :is(.manifesto-photo, .quiz-art, .gift-feature, .split-intro__image) > img {
-        animation: photo-depth linear both;
-        animation-timeline: view();
-      }
-      .showcase-card:not(.showcase-feature) { --arrival: 28%; }
-      :is(.project-card, .product-card, .collection-card, .footer-grid > *):nth-child(2) { --arrival: 25%; }
-      .project-detail__images figure + figure { --frame-end: 34%; }
-      :is(.project-card, .product-card, .collection-card, .footer-grid > *):nth-child(3) { --arrival: 30%; }
-      .project-card:nth-child(4) { --arrival: 35%; }
-    }
-
-    @media (max-width: 850px), (pointer: coarse) {
-      :root { --rise-distance: 15px; --arrival: 15%; }
+      animation-range: entry 0% cover 52%;
     }
   }
+}
+
+@keyframes cover-depth {
+  to { transform: translateY(32%) scale(1.035); opacity: .8; }
+}
+
+@keyframes settle-photo {
+  from { scale: 1.08; }
+  to { scale: var(--resting-scale, 1); }
 }

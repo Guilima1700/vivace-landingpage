@@ -1,11 +1,10 @@
-import Image from "next/image";
 import { Camera, MapPin } from "lucide-react";
 import { BoutiqueHero } from "@/components/boutique-hero";
 import { BoutiqueShowcase } from "@/components/boutique-showcase";
 import { GiftGuide, JewelryQuiz } from "@/components/boutique-advice";
 import { VivaceProjects } from "@/components/vivace-projects";
 import { VivaceMap } from "@/components/vivace-map";
-import { Reveal } from "@/components/reveal";
+import { StorySequence } from "@/components/story-sequence";
 import { ActionLink, ContactAction } from "@/components/ui";
 import { brand, instagramUrl, mapsDirectionsUrl } from "@/lib/brand";
 
@@ -16,18 +15,13 @@ export default function Home() {
     <BoutiqueHero />
     <BoutiqueShowcase />
 
-    <section className="manifesto boutique-story">
-      <figure className="manifesto-photo photo-fill">
-        <Image src="/images/editorial-pulseiras.webp" alt="Referência editorial de pulseiras douradas sobre seda clara" fill quality={82} sizes="(max-width: 850px) 94vw, 49vw" />
-      </figure>
-      <Reveal className="manifesto-copy">
-        <p className="eyebrow eyebrow--line">A Vivace</p>
-        <h2>O que a joia <em>guarda.</em></h2>
-        <p>Há conquistas que a gente quer lembrar todos os dias. Um anel de formatura marca uma delas. A pulseira que você escolhe para si, ou recebe de alguém, pode acompanhar muitas outras.</p>
-        <p>A Vivace trabalha com ouro 18k, prata e semijoias. Consulte a equipe para conhecer o material e os detalhes de cada peça.</p>
-        <ActionLink href="/sobre" variant="outline">Conheça a Vivace</ActionLink>
-      </Reveal>
-    </section>
+    <StorySequence>
+      <p className="eyebrow eyebrow--line">A Vivace</p>
+      <h2 id="story-title">O que a joia <em>guarda.</em></h2>
+      <p>Há conquistas que a gente quer lembrar todos os dias. Um anel de formatura marca uma delas. A pulseira que você escolhe para si, ou recebe de alguém, pode acompanhar muitas outras.</p>
+      <p>A Vivace trabalha com ouro 18k, prata e semijoias. Consulte a equipe para conhecer o material e os detalhes de cada peça.</p>
+      <ActionLink href="/sobre" variant="outline">Conheça a Vivace</ActionLink>
+    </StorySequence>
 
     <VivaceProjects />
 
@@ -35,7 +29,7 @@ export default function Home() {
     <GiftGuide />
 
     <section id="atendimento" className="appointment concierge">
-      <Reveal className="shell appointment-inner">
+      <div className="shell appointment-inner">
         <div>
           <p className="eyebrow eyebrow--line">Atendimento personalizado</p>
           <h2>Concierge <em>Vivace.</em></h2>
@@ -44,7 +38,7 @@ export default function Home() {
         <div className="concierge-links">
           <ContactAction variant="light">Consultar joias no WhatsApp</ContactAction>
         </div>
-      </Reveal>
+      </div>
     </section>
 
     <section id="localizacao" className="shell space-section boutique-visit" aria-labelledby="visit-title">
